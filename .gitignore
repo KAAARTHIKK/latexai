@@ -1,0 +1,15 @@
+# --- Backend Ignored ---
+backend/venv/
+backend/__pycache__/
+backend/.env
+backend/*.pdf
+backend/tectonic.exe
+
+# --- Frontend Ignored ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# --- System Files ---
+.DS_Store

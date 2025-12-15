@@ -1,0 +1,51 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% Geometry setup (Margins)
+\geometry{left=0.75in, right=0.75in, top=0.5in, bottom=0.5in}
+
+% No page numbers
+\pagestyle{empty}
+
+% Section formatting (Uppercase, Bold, with a line under it)
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+
+\begin{document}
+
+% --- HEADER ---
+\begin{center}
+    {\Huge \textbf{ {{ full_name }} }} \\ \vspace{5pt}
+    {{ email }} \ | \ {{ phone }} \\
+    {{ linkedin_url }}
+\end{center}
+
+% --- EXPERIENCE SECTION ---
+\section{Experience}
+\noindent
+\textbf{ {{ job_title }} } \hfill {{ date_range }} \\
+\textit{ {{ company }} } \hfill {{ location }} \\
+\vspace{-5pt}
+\begin{itemize}[noitemsep,topsep=0pt]
+    {% for bullet in experience_bullets %}
+    \item {{ bullet }}
+    {% endfor %}
+\end{itemize}
+
+% --- EDUCATION SECTION (Dynamic Loop) ---
+\section{Education}
+{% for edu in education %}
+\noindent
+\textbf{ {{ edu.university }} } \hfill {{ edu.grad_year }} \\
+\textit{ {{ edu.degree }} } \\ \vspace{3pt}
+{% endfor %}
+
+% --- SKILLS SECTION ---
+\section{Skills}
+\noindent
+\textbf{Technical Skills:} {{ skills }}
+
+\end{document}
